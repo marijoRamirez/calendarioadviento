@@ -66,6 +66,18 @@ document.addEventListener('DOMContentLoaded', () => {
             archivo: 'assets/cartas/cartita2.pdf',
             textoBoton: 'descargar cartita (PDF)'
         },
+        {
+            titulo: 'día 9: cuponcito especial',
+            tipo: 'cupon',
+            mensaje: 'valido para jugar a los peinados',
+            archivo: 'assets/cupones/cuponcito3.png',
+            textoBoton: 'descargar cupón'
+        },
+        {
+            titulo: 'día 10 (actividad): adelantito de chopecha especial',
+            tipo: 'texto',
+            mensaje: 'hola mochi, para nuestro aniversario, te preparé un adelanto de la chopecha del día 24 peeero para conseguirla tendrás que mandarme por mensajito con una fotito de tu recuerdo favorito de nosostras con la explicación de por qué ha sido tu recuerdo favorito, si me mandas eso, te daré el adelanto de la chopecha especial del día 24, te amooo <3'
+        },
     ];
 
     // el popup
