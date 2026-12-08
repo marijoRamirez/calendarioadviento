@@ -7,50 +7,68 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnCerrar = document.getElementById('cerrar-modal');
 
     // Cambia a false cuando ya se lo entregues
-    const MODO_PRUEBA = true;
+    const MODO_PRUEBA = false;
 
     // Tipos disponibles: 'texto', 'imagen', 'pdf', 'cupon', 'audio'
     const sorpresasMaritimas = [
         {
-            icono: '🐚',
-            titulo: 'Día 1: El inicio',
+            titulo: 'día 1: regalito inicial',
             tipo: 'texto',
-            mensaje: '¡Bienvenida a tu calendario, mochi! Aquí empieza nuestra cuenta regresiva...'
+            mensaje: 'hola mi mochiii, aquí empieza este bonito calendario de adviento, espero que te gute mucho'
         },
         {
-            icono: '📸',
-            titulo: 'Día 2: Un recuerdo bonito',
+            titulo: 'día 2: un recuerdito bonito',
             tipo: 'imagen',
-            mensaje: 'De mis días favoritos contigo 💙',
-            archivo: 'assets/fotos/foto1.jpg'
+            mensaje: 'esta fotito de nosotras me encanta mochi, esa cita fue muy especial',
+            archivo: 'assets/fotos/fotito2.jpeg'
         },
         {
-            icono: '💌',
-            titulo: 'Día 3: Cartita para ti',
+            titulo: 'día 3: cartita para ti',
             tipo: 'pdf',
-            mensaje: 'Te escribí algo especial, descárgalo y guárdalo.',
-            archivo: 'assets/cartas/carta1.pdf',
-            textoBoton: 'Descargar cartita (PDF)'
+            mensaje: 'te escribí algo especial, mochi, descárgalo y guárdalo.',
+            archivo: 'assets/cartas/cartita1.pdf',
+            textoBoton: 'descargar cartita (PDF)'
         },
         {
-            icono: '🎟️',
-            titulo: 'Día 4: Vale especial',
+            titulo: 'día 4: cuponcito especial',
             tipo: 'cupon',
-            mensaje: 'Válido por una cita donde tú eliges todo.',
-            archivo: 'assets/cupones/cupon-cita.png',
-            textoBoton: 'Descargar cupón'
+            mensaje: 'valido por un taladro para mochi',
+            archivo: 'assets/cupones/cuponcito1.png',
+            textoBoton: 'descargar cupón'
         },
-        // ... rellenas del día 5 al 23 con el tipo que quieras ...
+        
         {
-            icono: '🎶',
-            titulo: 'Día 24: Para ti, mi mochi',
-            tipo: 'audio',
-            mensaje: 'Hice esta canción pensando en ti. Feliz Navidad 🎄💙',
-            archivo: 'assets/audio/cancion-mochi.mp3'
-        }
+            titulo: 'día 5: un bonito dibujito',
+            tipo: 'imagen',
+            mensaje: 'este dibujo es para ti, mochi',
+            archivo: 'assets/fotos/fotito1.jpg'
+        },
+        
+        {
+            titulo: 'día 6: cuponcito especial',
+            tipo: 'cupon',
+            mensaje: 'valido por una tarde de ver todas las peliculas de los juegos del hambre con mochi',
+            archivo: 'assets/cupones/cuponcito2.png',
+            textoBoton: 'descargar cupón'
+        },
+        
+        {
+            titulo: 'día 7: tutifoto!!!!',
+            tipo: 'imagen',
+            mensaje: 'es momento de una tutifoto',
+            archivo: 'assets/fotos/tutifoto.jpeg'
+        },
+        
+        {
+            titulo: 'día 8: cartita bonita',
+            tipo: 'pdf',
+            mensaje: 'te escribí una cartita más mi mochi, espero que te guste mucho',
+            archivo: 'assets/cartas/cartita2.pdf',
+            textoBoton: 'descargar cartita (PDF)'
+        },
     ];
 
-    // --- LÓGICA DEL POP-UP ---
+    // el popup
     function abrirRegalo(sorpresa) {
         modalTitulo.textContent = sorpresa.titulo;
         let contenidoHTML = `<p class="modal-mensaje">${sorpresa.mensaje}</p>`;
@@ -94,19 +112,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function cerrarModal() {
-        // Si estaba sonando la canción del día 24, la pausamos al cerrar
         const audio = document.getElementById('reproductor-regalo');
         if (audio) audio.pause();
         modal.close();
     }
 
     btnCerrar.addEventListener('click', cerrarModal);
-    // Cerrar si hace clic fuera de la cajita del modal
     modal.addEventListener('click', (e) => {
         if (e.target === modal) cerrarModal();
     });
 
-    // --- TOAST DE AVISO ---
     const toast = document.createElement('div');
     toast.className = 'toast-aviso';
     document.body.appendChild(toast);
@@ -127,14 +142,11 @@ document.addEventListener('DOMContentLoaded', () => {
         return hoy.getMonth() === 11 && hoy.getDate() >= diaPuerta;
     }
 
-    // --- GENERACIÓN DE PUERTAS ---
     const daysArray = Array.from({ length: totalDays }, (_, i) => i + 1);
     daysArray.sort(() => Math.random() - 0.5);
 
     daysArray.forEach((dayNumber) => {
-        // Fallback por si aún no llenas los 24 objetos mientras pruebas
         const sorpresa = sorpresasMaritimas[dayNumber - 1] || {
-            icono: '🌊',
             titulo: `Día ${dayNumber}`,
             tipo: 'texto',
             mensaje: 'Sorpresa en construcción...'
@@ -147,8 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="number">${dayNumber}</div>
             </div>
             <div class="bg-content">
-                <span class="bg-emoji">${sorpresa.icono}</span>
-                <span class="bg-text">Ver regalo</span>
+                <span class="bg-text">ver regalito</span>
             </div>
         `;
 
@@ -158,7 +169,6 @@ document.addEventListener('DOMContentLoaded', () => {
         door.addEventListener('click', () => {
             if (puedeAbrirse(dayNumber)) {
                 const estaAbierta = door.classList.toggle('open');
-                // Si la acaba de abrir, lanzamos el pop-up justo después de la animación 3D
                 if (estaAbierta) {
                     setTimeout(() => abrirRegalo(sorpresa), 450);
                 }
@@ -170,7 +180,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Si ya abrió la puerta y cierra el pop-up, puede volver a tocar el fondo para reabrir el regalo
         bgContent.addEventListener('click', () => {
             if (door.classList.contains('open')) {
                 abrirRegalo(sorpresa);
