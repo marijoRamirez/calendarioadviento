@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalCuerpo = document.getElementById('modal-cuerpo');
     const btnCerrar = document.getElementById('cerrar-modal');
 
-    const MODO_PRUEBA = true;
+    const MODO_PRUEBA = false;
 
     // Tipos disponibles: 'texto', 'imagen', 'pdf', 'cupon', 'audio'
     const sorpresasMaritimas = [
