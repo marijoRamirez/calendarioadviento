@@ -6,8 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalCuerpo = document.getElementById('modal-cuerpo');
     const btnCerrar = document.getElementById('cerrar-modal');
 
-    // Cambia a false cuando ya se lo entregues
-    const MODO_PRUEBA = false;
+    const MODO_PRUEBA = true;
 
     // Tipos disponibles: 'texto', 'imagen', 'pdf', 'cupon', 'audio'
     const sorpresasMaritimas = [
@@ -78,6 +77,32 @@ document.addEventListener('DOMContentLoaded', () => {
             tipo: 'texto',
             mensaje: 'hola mochi, para nuestro aniversario, te preparé un adelanto de la chopecha del día 24 peeero para conseguirla tendrás que mandarme por mensajito con una fotito de tu recuerdo favorito de nosostras con la explicación de por qué ha sido tu recuerdo favorito, si me mandas eso, te daré el adelanto de la chopecha especial del día 24, te amooo <3'
         },
+        {
+            titulo: 'día 11: cartita cita bonita',
+            tipo: 'pdf',
+            mensaje: 'te escribí una cartita sobre un recuerdito que me hace sonreír, te amo mi mochi',
+            archivo: 'assets/cartas/cartita3.pdf',
+            textoBoton: 'descargar cartita (PDF)'
+        },
+        {
+            titulo: 'día 12: dinámica de nuestra canción del día',
+            tipo: 'texto',
+            mensaje: 'hola, mi mochi pro, sé que entre tanta presión y pendientes a veces el día se pasa muy rápido y se nos olvida darnos peteños detalles, así que hoy vamos a hacer una dinámica bonita y rapidita.\n\nlas reglas para hoy son muy sencillitas: \n1. elige una canción bonita que me quieras dedicar o que te recuerde a nosotras.\n2. busca una foto nuestra que te gute.\n3. súbela a tus historias (y yo hago lo mismo por mi ladito).\n\nporque sin importar qué tan pesado esté el día, siempre es un buen día para presumir a mi mochi <3'
+            
+        },
+        {
+            titulo: 'día 13: cuponcito especial',
+            tipo: 'cupon',
+            mensaje: 'valido para ir por una deliciosa micheladita',
+            archivo: 'assets/cupones/cuponcito4.png',
+            textoBoton: 'descargar cupón'
+        },
+        {
+            titulo: 'día 14: dinámica de tutiii',
+            tipo: 'texto',
+            mensaje: 'hola mi mochi, el día de hoy haremos una peteña dinámica acerca de nuestra preciosa TUTI BOTITAS, envíame la fotito de tuti que más te gute y platícame una anécdota bonita que tengas con ella, yo haré lo mismo y compartiremos nuestro amor por la bella tuti botitas <3'
+        },
+        
     ];
 
     // el popup

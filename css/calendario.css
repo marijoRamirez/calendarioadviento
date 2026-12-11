@@ -301,6 +301,7 @@ header p {
     font-size: 1rem;
     line-height: 1.6;
     color: #caf0f8;
+    white-space: pre-line;
 }
 
 .modal-img {
