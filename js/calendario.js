@@ -102,6 +102,19 @@ document.addEventListener('DOMContentLoaded', () => {
             tipo: 'texto',
             mensaje: 'hola mi mochi, el día de hoy haremos una peteña dinámica acerca de nuestra preciosa TUTI BOTITAS, envíame la fotito de tuti que más te gute y platícame una anécdota bonita que tengas con ella, yo haré lo mismo y compartiremos nuestro amor por la bella tuti botitas <3'
         },
+        {
+            titulo: 'día 15: cuponcito especial',
+            tipo: 'cupon',
+            mensaje: 'valido para ir por una tarde de skincare de mochis',
+            archivo: 'assets/cupones/cuponcito5.png',
+            textoBoton: 'descargar cupón'
+        },
+        {
+            titulo: 'día 16: un lugar de nosotras',
+            tipo: 'imagen',
+            mensaje: 'aquí es donde quiero que estemos el siguiente año, mochi, espero que podamos ir juntas y que sea el primero de muchos viajes más, te amo mochi <3',
+            archivo: 'assets/fotos/puertoescondido.jpg'
+        },
         
     ];
 
